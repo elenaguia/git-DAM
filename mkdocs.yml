@@ -1,0 +1,48 @@
+site_name: Git y GitHub desde cero · 1.º DAM
+site_description: Manual práctico de control de versiones
+theme:
+  name: material
+  language: es
+  palette:
+    - scheme: default
+      primary: teal
+      toggle:
+        icon: material/weather-night
+        name: Modo oscuro
+    - scheme: slate
+      primary: teal
+      toggle:
+        icon: material/weather-sunny
+        name: Modo claro
+  features:
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - content.code.copy
+    - search.suggest
+plugins:
+  - search:
+      lang: es
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.highlight
+  - tables
+nav:
+  - Inicio: index.md
+  - Teoría de Git:
+      - Fundamentos: fundamentos.md
+      - Primeros comandos: comandos.md
+      - Recuperar versiones: recuperar.md
+      - Ramas y fusiones: ramas.md
+      - Conflictos: conflictos.md
+  - Prácticas:
+      - Práctica 0: practica-0.md
+  - Recursos:
+      - Chuleta de comandos: chuleta.md
+      - Autoevaluación: autoevaluacion.md
