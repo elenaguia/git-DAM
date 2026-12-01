@@ -41,8 +41,19 @@ nav:
       - Recuperar versiones: recuperar.md
       - Ramas y fusiones: ramas.md
       - Conflictos: conflictos.md
+  - GitHub y colaboración:
+      - GitHub y repositorios remotos: github.md
+      - Trabajo colaborativo: colaboracion.md
+      - Pull Request: pull-request.md
+      - Fork y contribuciones: fork.md
+      - GitHub Actions: actions.md
   - Prácticas:
       - Práctica 0: practica-0.md
+      - Práctica 1. GitHub: practica-1.md
+      - Práctica 2. Colaboración: practica-2.md
+      - Práctica 3. Pull Request: practica-3.md
+      - Práctica 4. Fork: practica-4.md
+      - Práctica 5. Actions: practica-5.md
   - Recursos:
       - Chuleta de comandos: chuleta.md
       - Autoevaluación: autoevaluacion.md
