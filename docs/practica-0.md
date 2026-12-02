@@ -1,8 +1,6 @@
 # Práctica 0. Mis primeros pasos con Git
 
-Modalidad individual  |  Duración orientativa: 2–3 sesiones de 55 minutos
 
-Nombre y apellidos: __________________________________   Fecha: __________
 
 ## Tu misión
 
@@ -10,7 +8,7 @@ Vas a desarrollar el menú de una pequeña aplicación de biblioteca. Primero ut
 
 ## 1. Preparar el entorno
 
-Crea una carpeta nueva llamada practica0-git y abre Git Bash dentro de ella. Comprueba que Git está instalado e inicializa el repositorio. Usaremos main como nombre de la rama principal.
+Crea una carpeta nueva llamada practica0 y abre Git Bash dentro de ella. Comprueba que Git está instalado e inicializa el repositorio. Usaremos main como nombre de la rama principal.
 
 ```bash
 git --version
@@ -50,7 +48,7 @@ Evidencia E1. Captura los estados antes y después de git add y tras el commit. 
 
 ## 3. Crear una segunda versión
 
-Añade la línea «2. Buscar libro» justo antes de «0. Salir». Guarda el archivo y ejecuta:
+Añade la línea «2. Buscar libro» justo antes de «0. Salir» y elimina la línea  «0. Salir». Guarda el archivo y ejecuta:
 
 ```bash
 git diff
@@ -65,14 +63,20 @@ Evidencia E2. Captura el diff y el historial. Anota los identificadores de V1 y 
 
 Cambia la cabecera por «ERROR DE PRUEBA» y guarda. Ejecuta git add menu.txt. Imagina que te arrepientes antes de confirmar el cambio.
 
+![alt text](image.png)
+
 ```bash
+git add menu.txt
 git status
 git restore --staged menu.txt
 git status
 git diff
 ```
 
+Quédate con esta idea: git restore --staged es lo contrario de git add. No borra ningún commit, no retrocede a una versión anterior y no elimina las modificaciones de tu archivo. Simplemente indica que todavía no quieres incluir esos cambios en el próximo commit.
+
 Comprueba que el error sigue en el archivo, aunque ya no está preparado. Ahora descarta esa modificación deliberada:
+En este caso, git restore menu.txt sí elimina las modificaciones no preparadas del archivo.
 
 ```bash
 git restore menu.txt
@@ -87,6 +91,14 @@ Evidencia E3. Captura el estado tras restore --staged y tras restore. Explica la
 
 Con el repositorio limpio, consulta el historial. Sustituye HASH_V1 por el identificador real de V1 (sin comillas).
 
+![alt text](image-1.png)
+
+Si ejecutas el comando switch --detach a13f789 vuelves al commit V1 (el número corresponde al identificador del commit)
+![alt text](image-2.png)
+
+
+cat es un editor de texto de linux, cuando ejecutas git switch main vuelves al último commit - V2, al sitio en el que estabas antes de consultar el commit V1
+
 ```bash
 git log --oneline
 git switch --detach HASH_V1
@@ -99,27 +111,49 @@ Al visitar V1, HEAD queda separado de la rama (detached HEAD). Solo vamos a obse
 
 Evidencia E4. Captura el contenido en V1 y en main. ¿Se ha borrado algún commit?
 
+Si quieres volver al commit V1 y borrar V2 ejecuta lo siguiente
+Cuidado: --hard descarta los cambios locales no guardados y V2 deja de formar parte del historial de main, aunque puede recuperarse durante un tiempo mediante git reflog.
+
+
+```bash
+git switch main
+git reset --hard HASH_V1
+```
+
+Tambien puede retroceder al commit anterior sin conocer su hash
+```bash
+git reset --hard HEAD~1
+```
+![alt text](image-3.png)
+
+
+Si quieres deshacer los cambios de V2 sin perder el historial, utiliza:
+```bash
+git revert HEAD
+```
+
 ## Bloque 3 · Ramas y fusión
 
 ## 6. Probar una mejora sin alterar main
 
-Desde main, crea una rama llamada prestamos. Comprueba cuál está activa (marcada con *).
+Desde main, crea una rama llamada desarrollo. Comprueba cuál está activa (marcada con *).
 
 ```bash
-git branch prestamos
+git branch desarrollo
 git branch
-git switch prestamos
+git switch desarrollo
 git branch
 ```
+![alt text](image-4.png)
 
-En prestamos, añade «3. Prestar libro» antes de «0. Salir». Guarda y confirma el cambio.
+En desarrollo, añade «3. Prestar libro» antes de «0. Salir». Guarda y confirma el cambio.
 
 ```bash
 git add menu.txt
 git commit -m "V3: incorporar prestamos"
 git switch main
 cat menu.txt
-git switch prestamos
+git switch desarollo
 cat menu.txt
 ```
 
@@ -131,7 +165,7 @@ La mejora funciona y queremos incorporarla a la versión estable. Sitúate en la
 
 ```bash
 git switch main
-git merge prestamos
+git merge desarrollo
 git log --oneline --graph --all
 git status
 ```
@@ -140,7 +174,7 @@ Comprueba que main contiene las opciones de consulta, búsqueda y préstamo. Git
 
 Evidencia E6. Captura el historial y el menú final. Explica por qué era necesario cambiar a main antes de fusionar.
 
-## 8. Reto autónomo: una nueva funcionalidad
+## 8. Reto: una nueva funcionalidad
 
 Sin copiar una secuencia completa de comandos, crea desde main una rama llamada devoluciones. Añade «4. Devolver libro» al menú, confirma el cambio, verifica que main no lo contiene y fusiona la rama. Conserva las dos ramas creadas.
 
@@ -166,7 +200,7 @@ git commit -m "Resolver conflicto de titulo"
 git status
 ```
 
-Evidencia E8 (opcional). Captura el conflicto y el resultado. Explica por qué Git necesitó tu intervención.
+Evidencia E8. Captura el conflicto y el resultado. Explica por qué Git necesitó tu intervención.
 
 ## 10. Preguntas de reflexión
 
@@ -182,17 +216,15 @@ Evidencia E8 (opcional). Captura el conflicto y el resultado. Explica por qué G
 
 ## Entrega y comprobación
 
-Entrega un ZIP de la carpeta practica0-git (incluida la carpeta oculta .git) y un documento con las evidencias E1–E7, los comandos del reto y las respuestas. Si realizas la ampliación, incluye E8. No incluyas contraseñas ni datos privados.
+Validación: enseña la práctica en clase a la profesora, una vez que esté validada puedes subirla al aula virtual.
+
+Entrega un ZIP de la carpeta practica0-git (incluida la carpeta oculta .git) y un documento con las evidencias E1–E8, los comandos del reto y las respuestas.
 
 Antes de comprimir, verifica que estás en main, que git status indica un directorio de trabajo limpio y que el menú incluye las cuatro opciones y Salir.
 
-## Criterios de evaluación (10 puntos)
 
-Configuración y commits: 2 · Historial y recuperación: 3 · Ramas y fusión: 3 · Reto autónomo y reflexión: 2.
-
-Material de apoyo: GIT y GITHUB, diapositivas 5, 8–17, 34–37 y 44–46. La visita a un commit por hash y el conflicto son ampliaciones prácticas de esos contenidos.
 
 !!! tip "Atajo moderno"
     En el reto de devoluciones puedes utilizar `git switch -c devoluciones` en lugar de crear la rama y cambiar a ella por separado.
 
-[Descargar práctica original en Word](Practica_0_Git_1DAM.docx) (utiliza comandos tradicionales).
+
