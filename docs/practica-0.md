@@ -180,9 +180,9 @@ Sin copiar una secuencia completa de comandos, crea desde main una rama llamada 
 
 Evidencia E7. Escribe los comandos que has utilizado y aporta una captura del historial final y del contenido de menu.txt.
 
-## Bloque 4 · Ampliación y entrega
+## Bloque 4 · Resolver un conflicto y entregar
 
-## 9. Ampliación: resolver un conflicto (opcional)
+## 9. Resolver un conflicto (opcional)
 
 Desde main crea una rama llamada titulo. En ella cambia la primera línea por «BIBLIOTECA DIGITAL» y confirma el cambio. Regresa a main y cambia esa misma línea por «BIBLIOTECA 1 DAM». Confirma también ese cambio. Intenta fusionar titulo en main.
 
