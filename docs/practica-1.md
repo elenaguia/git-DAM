@@ -42,6 +42,7 @@ También puedes acceder directamente desde https://github.com/new.
 
 ![alt text](image-10.png)
 
+![alt text](image-11.png)
 
 ## 5. Consulta la página web
 
