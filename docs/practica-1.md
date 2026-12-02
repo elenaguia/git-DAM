@@ -33,9 +33,21 @@ También puedes acceder directamente desde https://github.com/new.
 ![alt text](image-7.png)
 
 
+## 3. Crea un nuevo fichero llamado index.html
+
+![alt text](image-9.png)
+
+
+## 4. Realiza un commit desde github
+
+![alt text](image-10.png)
+
+
+## 5. Consulta la página web
+
 Consulta la página web: https://tuusuario.github.io
 
-##  3. Opciones de github
+## 6. Investiga: Opciones de github
 
 | Pestaña       | ¿Para qué sirve?                     |
 |---------------|--------------------------------------|
